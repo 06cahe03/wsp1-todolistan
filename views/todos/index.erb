@@ -1,1 +1,28 @@
-<img src="/img/glhf.png">
+<h2>Todo</h2>
+
+<ul>
+    <% @todos.filter {|x| x["completed"] == 0}.each do |todo| %>
+    <li>
+        <h3>
+            <a href="/todos/<%= todo["id"] %>"><%= todo["name"] %></a>
+        </h3>
+        <p><%= todo["description"] %></p>
+    </li>
+    <% end %>
+    <li>
+        <a href="/todos/new">Skapa ny</a>
+    </li>
+</ul>
+
+<h2>Färdiga</h2>
+
+<ul>
+    <% @todos.filter {|x| x["completed"] != 0}.each do |todo| %>
+    <li>
+        <h3>
+            <a href="/todos/<%= todo["id"] %>"><%= todo["name"] %></a>
+        </h3>
+        <p><%= todo["description"] %></p>
+    </li>
+    <% end %>
+</ul>

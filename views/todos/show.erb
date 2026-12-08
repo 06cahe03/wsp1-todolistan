@@ -1,0 +1,11 @@
+<h2><%= @todo["name"] %></h2>
+<p>Status: <% if @todo["completed"] == 0 %>Inte klar<% else %>Färdig<% end %></p>
+<p><%= @todo["description"] %></p>
+
+<form action="/todos/<%= @todo["id"] %>/edit" method="get">
+    <input type="submit" value="Redigera">
+</form>
+
+<form action="/todos/<%= @todo["id"] %>/delete" method="post">
+    <input type="submit" value="Ta bort">
+</form>
