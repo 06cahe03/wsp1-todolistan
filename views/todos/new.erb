@@ -1,6 +1,11 @@
 <h2>Skapa ny</h2>
-<form action="" method="post">
-    <input type="text" placeholder="Titel">
-    <input type="text" placeholder="Beskrivning">
+<form action="/todos" method="post">
+    <input type="text" name="name" placeholder="Titel">
+    <br>
+    <input type="text" name="description" placeholder="Beskrivning">
+    <br>
+    <span>Klar:</span>
+    <input type="checkbox" name="completed">
+    <br>
     <input type="submit" value="Spara">
 </form>

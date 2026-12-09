@@ -28,6 +28,12 @@ class App < Sinatra::Base
     end
 
     post "/todos" do
+        if params["completed"] == "on"
+            params["completed"] = 1
+        else
+            params["completed"] = 0
+        end
+        db.execute("INSERT INTO todos (name, description, completed) VALUES (:name, :description, :completed)", params)
         redirect("/todos")
     end
 
@@ -38,10 +44,17 @@ class App < Sinatra::Base
     end
 
     post "/todos/:id/update" do |id|
+        if params["completed"] == "on"
+            params["completed"] = 1
+        else
+            params["completed"] = 0
+        end
+        db.execute("UPDATE todos SET name = :name, description = :description, completed = :completed WHERE id = :id", params)
         redirect("/todos")
     end
 
     post "/todos/:id/delete" do |id|
+        db.execute("DELETE FROM todos WHERE id = ?", id)
         redirect("/todos")
     end
 

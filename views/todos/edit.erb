@@ -1,0 +1,11 @@
+<h2>Redigera</h2>
+<form action="/todos/<%= @todo["id"] %>/update" method="post">
+    <input type="text" name="name" placeholder="Titel" value="<%= @todo["name"] %>">
+    <br>
+    <input type="text" name="description" placeholder="Beskrivning" value="<%= @todo["description"] %>">
+    <br>
+    <span>Klar:</span>
+    <input type="checkbox" name="completed"<% if @todo["completed"] != 0 %> checked<% end %>>
+    <br>
+    <input type="submit" value="Spara">
+</form>
